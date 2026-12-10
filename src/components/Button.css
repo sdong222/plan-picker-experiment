@@ -1,0 +1,65 @@
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm);
+  border: 1px solid transparent;
+  border-radius: var(--corner-control);
+  font: inherit;
+  font-weight: var(--type-weight-label);
+  line-height: var(--line-label);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.btn--md {
+  padding: var(--inset-control-y) var(--inset-control-x);
+  font-size: var(--type-body);
+}
+
+.btn--sm {
+  padding: var(--inset-control-y-sm) var(--inset-control-x-sm);
+  font-size: var(--type-small);
+}
+
+.btn--primary {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--action-primary-bg-hover);
+}
+
+.btn--secondary {
+  background: var(--action-secondary-bg);
+  border-color: var(--action-secondary-border);
+  color: var(--action-secondary-fg);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--action-secondary-bg-hover);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--action-ghost-fg);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--action-ghost-bg-hover);
+}
+
+/* The transparent outline keeps a visible ring in forced-colors mode,
+   where box-shadow is dropped. */
+.btn:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: var(--action-disabled-opacity);
+}

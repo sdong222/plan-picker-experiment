@@ -1,0 +1,11 @@
+.card {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--corner-container);
+  padding: var(--inset-card);
+}
+
+.card--elevated {
+  box-shadow: var(--elevation-raised);
+}

@@ -1,0 +1,40 @@
+.comparison-row__feature,
+.comparison-row__cell {
+  padding: var(--inset-cell);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--type-small);
+  vertical-align: middle;
+}
+
+.comparison-row__feature {
+  text-align: left;
+  font-weight: var(--type-weight-body);
+  color: var(--text-primary);
+}
+
+.comparison-row__cell {
+  text-align: center;
+  color: var(--text-secondary);
+  transition: background-color var(--motion-base);
+}
+
+.comparison-row__cell--highlight {
+  background: var(--surface-accent-sub);
+  color: var(--text-primary);
+}
+
+.comparison-row__mark {
+  font-weight: var(--type-weight-heading);
+}
+
+.comparison-row__mark--yes {
+  color: var(--text-success);
+}
+
+.comparison-row__mark--no {
+  color: var(--text-muted);
+}
+
+.comparison-row__text {
+  font-weight: var(--type-weight-label);
+}

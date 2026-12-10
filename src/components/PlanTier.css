@@ -1,0 +1,72 @@
+.plan-tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+  height: 100%;
+}
+
+.plan-tier--recommended {
+  border: 2px solid var(--border-accent);
+}
+
+.plan-tier__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+}
+
+.plan-tier__name {
+  font-size: var(--type-heading);
+}
+
+.plan-tier__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap-xs);
+}
+
+.plan-tier__amount {
+  font-size: var(--type-display);
+  font-weight: var(--type-weight-heading);
+  line-height: var(--line-heading);
+}
+
+.plan-tier__period {
+  color: var(--text-secondary);
+}
+
+.plan-tier__limit {
+  font-weight: var(--type-weight-label);
+}
+
+.plan-tier__summary {
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+}
+
+.plan-tier__features {
+  display: grid;
+  gap: var(--gap-sm);
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-small);
+}
+
+.plan-tier__features li {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+/* Decorative tick. The "/ ''" gives it empty alt text for screen readers. */
+.plan-tier__features li::before {
+  content: "✓" / "";
+  color: var(--text-success);
+  font-weight: var(--type-weight-heading);
+}
+
+/* Push the CTA to the bottom so buttons line up across cards. */
+.plan-tier__cta {
+  margin-top: auto;
+  width: 100%;
+}

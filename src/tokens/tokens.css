@@ -118,6 +118,77 @@
      This is the accessibility line most prototypes fail. */
   --focus-ring: 0 0 0 2px var(--surface-page),
                 0 0 0 4px var(--indigo-500);
+
+  /* ---------- 2b. SEMANTIC, added while building components ----------
+     The hard rule is that components reference only this layer, so
+     every dimension a component needs (type, spacing, corners,
+     elevation, motion) gets a name for what it is FOR here, mapped
+     from the primitives above. Nothing below is a new raw value
+     except the font stack and the three layout constants. */
+
+  /* Interaction, extended */
+  --action-secondary-bg-hover: var(--surface-sunken);
+  --action-ghost-fg:           var(--text-primary);
+  --action-ghost-bg-hover:     var(--surface-sunken);
+  --action-disabled-opacity:   0.5;
+
+  /* Type */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --type-caption:    var(--size-xs);
+  --type-small:      var(--size-sm);
+  --type-body:       var(--size-base);
+  --type-subheading: var(--size-md);
+  --type-heading:    var(--size-lg);
+  --type-title:      var(--size-xl);
+  --type-display:    var(--size-2xl);
+
+  --type-weight-body:    var(--weight-regular);
+  --type-weight-label:   var(--weight-medium);
+  --type-weight-heading: var(--weight-semi);
+
+  --line-heading: var(--leading-tight);
+  --line-label:   var(--leading-snug);
+  --line-body:    var(--leading-body);
+
+  /* Spacing: gaps between things, insets inside things */
+  --gap-xs:      var(--space-1);
+  --gap-sm:      var(--space-2);
+  --gap-md:      var(--space-3);
+  --gap-lg:      var(--space-4);
+  --gap-xl:      var(--space-5);
+  --gap-2xl:     var(--space-6);
+  --gap-section: var(--space-7);
+
+  --inset-control-y:    var(--space-2);
+  --inset-control-x:    var(--space-4);
+  --inset-control-y-sm: var(--space-1);
+  --inset-control-x-sm: var(--space-3);
+  --inset-badge-y:      var(--space-1);
+  --inset-badge-x:      var(--space-2);
+  --inset-cell:         var(--space-3);
+  --inset-card:         var(--space-5);
+  --inset-page:         var(--space-4);
+  --inset-page-wide:    var(--space-6);
+
+  /* Corners */
+  --corner-control:   var(--radius-md);
+  --corner-container: var(--radius-lg);
+  --corner-badge:     var(--radius-pill);
+  --corner-inset:     var(--radius-sm);
+
+  /* Elevation */
+  --elevation-resting: var(--shadow-1);
+  --elevation-raised:  var(--shadow-2);
+  --elevation-overlay: var(--shadow-3);
+
+  /* Motion: duration and easing as one value, for transitions */
+  --motion-fast: var(--dur-fast) var(--ease-out);
+  --motion-base: var(--dur-base) var(--ease-out);
+
+  /* Layout constants */
+  --layout-page-max:  70rem;
+  --layout-card-min:  16rem;
+  --layout-input-max: 9rem;
 }
 
 /* ---------- Dark theme ----------

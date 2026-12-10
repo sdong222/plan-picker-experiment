@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--inset-badge-y) var(--inset-badge-x);
+  border-radius: var(--corner-badge);
+  font-size: var(--type-caption);
+  font-weight: var(--type-weight-heading);
+  line-height: var(--line-heading);
+  white-space: nowrap;
+}
+
+.badge--neutral {
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+}
+
+.badge--accent {
+  background: var(--surface-accent);
+  color: var(--text-on-accent);
+}
+
+.badge--success {
+  background: var(--surface-success);
+  color: var(--text-success);
+}
