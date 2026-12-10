@@ -48,3 +48,22 @@ export const PLANS = [
     ],
   },
 ]
+
+// Every feature across every tier, for the comparison matrix.
+// One value per plan, in PLANS order: true, false, or a short string.
+export const COMPARISON = [
+  { feature: 'Students', values: ['Up to 10', 'Up to 40', 'Unlimited'] },
+  { feature: 'Lesson scheduling', values: [true, true, true] },
+  { feature: 'Calendar sync', values: [true, true, true] },
+  { feature: 'Invoicing and card payments', values: [true, true, true] },
+  { feature: 'Student practice logs', values: [true, true, true] },
+  { feature: 'Email lesson reminders', values: [true, true, true] },
+  { feature: 'SMS lesson reminders', values: [false, true, true] },
+  { feature: 'Parent accounts', values: [false, true, true] },
+  { feature: 'Recurring billing and autopay', values: [false, true, true] },
+  { feature: 'Make-up lesson tracking', values: [false, true, true] },
+  { feature: 'Multi-teacher support', values: [false, false, true] },
+  { feature: 'Shared calendar and room booking', values: [false, false, true] },
+  { feature: 'Per-teacher payroll reports', values: [false, false, true] },
+  { feature: 'Priority support', values: [false, false, true] },
+]
