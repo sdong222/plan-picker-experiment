@@ -1,0 +1,164 @@
+/* ============================================================
+   Design tokens
+   Two layers on purpose:
+   1. Primitives  raw values, no meaning, never used in components
+   2. Semantic    what a thing is FOR, mapped from primitives
+   Components only ever reference the semantic layer. That is what
+   makes a second theme a remap instead of a rewrite.
+   ============================================================ */
+
+:root {
+  /* ---------- 1. PRIMITIVES ---------- */
+
+  /* Neutrals, warm-leaning so the surface does not read clinical */
+  --gray-0:   #ffffff;
+  --gray-50:  #faf9f7;
+  --gray-100: #f2f0ec;
+  --gray-200: #e4e0d9;
+  --gray-300: #cbc5ba;
+  --gray-400: #a39c8f;
+  --gray-500: #7d7568;
+  --gray-600: #5c554a;
+  --gray-700: #403a32;
+  --gray-800: #2a251f;
+  --gray-900: #171410;
+
+  /* Accent: indigo. Carries authority on a page about money. */
+  --indigo-100: #e7e6fb;
+  --indigo-300: #a9a4ef;
+  --indigo-500: #5b51d8;
+  --indigo-600: #4a41bd;
+  --indigo-700: #39329a;
+
+  /* Support */
+  --green-100: #dff3e4;
+  --green-600: #2c7a46;
+  --amber-100: #fdf0d5;
+  --amber-600: #9a6b12;
+
+  /* Type scale, 1.200 ratio from a 16px base */
+  --size-xs:   0.694rem;   /* 11.1 */
+  --size-sm:   0.833rem;   /* 13.3 */
+  --size-base: 1rem;       /* 16   */
+  --size-md:   1.2rem;     /* 19.2 */
+  --size-lg:   1.44rem;    /* 23   */
+  --size-xl:   1.728rem;   /* 27.6 */
+  --size-2xl:  2.074rem;   /* 33.2 */
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semi:    600;
+
+  --leading-tight: 1.2;
+  --leading-snug:  1.35;
+  --leading-body:  1.55;
+
+  /* Spacing, 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Elevation. Kept to three steps; more than that and nobody
+     can tell them apart or remembers which is which. */
+  --shadow-1: 0 1px 2px rgb(23 20 16 / 0.06);
+  --shadow-2: 0 2px 8px rgb(23 20 16 / 0.08);
+  --shadow-3: 0 8px 24px rgb(23 20 16 / 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+
+
+  /* ---------- 2. SEMANTIC ---------- */
+
+  /* Surfaces */
+  --surface-page:      var(--gray-50);
+  --surface-raised:    var(--gray-0);
+  --surface-sunken:    var(--gray-100);
+  --surface-accent:    var(--indigo-500);
+  --surface-accent-sub:var(--indigo-100);
+  --surface-success:   var(--green-100);
+  --surface-notice:    var(--amber-100);
+
+  /* Text */
+  --text-primary:    var(--gray-900);
+  --text-secondary:  var(--gray-600);
+  --text-muted:      var(--gray-500);
+  --text-on-accent:  var(--gray-0);
+  --text-success:    var(--green-600);
+  --text-notice:     var(--amber-600);
+  --text-link:       var(--indigo-600);
+
+  /* Borders */
+  --border-subtle:  var(--gray-200);
+  --border-default: var(--gray-300);
+  --border-accent:  var(--indigo-500);
+
+  /* Interaction */
+  --action-primary-bg:       var(--indigo-500);
+  --action-primary-bg-hover: var(--indigo-600);
+  --action-primary-fg:       var(--gray-0);
+  --action-secondary-bg:     transparent;
+  --action-secondary-border: var(--border-default);
+  --action-secondary-fg:     var(--text-primary);
+
+  /* Focus. One token, used everywhere, never removed.
+     This is the accessibility line most prototypes fail. */
+  --focus-ring: 0 0 0 2px var(--surface-page),
+                0 0 0 4px var(--indigo-500);
+}
+
+/* ---------- Dark theme ----------
+   Only the semantic layer is remapped. Nothing below this line
+   touches a component. If a component hardcoded --gray-100
+   instead of --surface-sunken, it breaks here, which is exactly
+   the bug this structure is designed to surface. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-page:       var(--gray-900);
+    --surface-raised:     var(--gray-800);
+    --surface-sunken:     var(--gray-700);
+    --surface-accent:     var(--indigo-500);
+    --surface-accent-sub: var(--indigo-700);
+
+    --text-primary:   var(--gray-50);
+    --text-secondary: var(--gray-300);
+    --text-muted:     var(--gray-400);
+
+    --border-subtle:  var(--gray-700);
+    --border-default: var(--gray-600);
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 2px 8px rgb(0 0 0 / 0.45);
+    --shadow-3: 0 8px 24px rgb(0 0 0 / 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface-page:       var(--gray-900);
+  --surface-raised:     var(--gray-800);
+  --surface-sunken:     var(--gray-700);
+  --surface-accent-sub: var(--indigo-700);
+  --text-primary:       var(--gray-50);
+  --text-secondary:     var(--gray-300);
+  --text-muted:         var(--gray-400);
+  --border-subtle:      var(--gray-700);
+  --border-default:     var(--gray-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}
