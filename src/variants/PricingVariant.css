@@ -1,0 +1,126 @@
+.pricing-variant {
+  display: grid;
+  gap: var(--gap-2xl);
+}
+
+.pricing-variant__header {
+  display: grid;
+  gap: var(--gap-sm);
+}
+
+.pricing-variant__title {
+  font-size: var(--type-title);
+}
+
+.pricing-variant__lede {
+  color: var(--text-secondary);
+}
+
+/* Roster input */
+
+.pricing-variant__roster {
+  display: grid;
+  gap: var(--gap-sm);
+  padding: var(--inset-card);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--corner-container);
+}
+
+.pricing-variant__label {
+  font-weight: var(--type-weight-heading);
+  font-size: var(--type-subheading);
+}
+
+.pricing-variant__input {
+  width: 100%;
+  max-width: var(--layout-input-max);
+  padding: var(--inset-control-y) var(--inset-control-x-sm);
+  font: inherit;
+  font-size: var(--type-subheading);
+  color: var(--text-primary);
+  background: var(--surface-page);
+  border: 1px solid var(--border-default);
+  border-radius: var(--corner-control);
+}
+
+.pricing-variant__input:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+  border-color: var(--border-accent);
+}
+
+.pricing-variant__result {
+  color: var(--text-secondary);
+}
+
+.pricing-variant__result--active {
+  color: var(--text-primary);
+  font-weight: var(--type-weight-label);
+}
+
+/* Matrix. The region scrolls sideways on narrow screens rather than
+   squashing three columns; it is focusable so keyboard users can
+   scroll it too. */
+
+.pricing-variant__scroll {
+  overflow-x: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--corner-container);
+}
+
+.pricing-variant__scroll:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+.pricing-variant__matrix {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: calc(var(--layout-card-min) * 2);
+}
+
+.pricing-variant__corner {
+  width: 40%;
+}
+
+.pricing-variant__plan,
+.pricing-variant__cta {
+  padding: var(--inset-cell);
+  text-align: center;
+  vertical-align: top;
+  transition: background-color var(--motion-base);
+}
+
+.pricing-variant__plan {
+  font-weight: var(--type-weight-body);
+}
+
+.pricing-variant__plan > * {
+  display: block;
+}
+
+.pricing-variant__plan .badge {
+  display: inline-flex;
+  margin-top: var(--gap-xs);
+}
+
+.pricing-variant__plan-name {
+  font-size: var(--type-subheading);
+  font-weight: var(--type-weight-heading);
+}
+
+.pricing-variant__plan-price {
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+}
+
+.pricing-variant__plan--highlight,
+.pricing-variant__cta--highlight {
+  background: var(--surface-accent-sub);
+}
+
+.pricing-variant__cta {
+  border-top: 1px solid var(--border-subtle);
+}
