@@ -1,0 +1,13 @@
+.app {
+  max-width: var(--layout-page-max);
+  margin: 0 auto;
+  padding: var(--gap-2xl) var(--inset-page);
+  display: grid;
+  gap: var(--gap-xl);
+}
+
+.app__status {
+  min-height: calc(var(--type-body) * var(--line-body));
+  color: var(--text-success);
+  font-weight: var(--type-weight-label);
+}

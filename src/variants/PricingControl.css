@@ -1,0 +1,35 @@
+.pricing-control {
+  display: grid;
+  gap: var(--gap-2xl);
+}
+
+.pricing-control__header {
+  display: grid;
+  gap: var(--gap-sm);
+}
+
+.pricing-control__title {
+  font-size: var(--type-title);
+}
+
+.pricing-control__lede {
+  color: var(--text-secondary);
+}
+
+/* One column on narrow viewports, three across when all three fit.
+   No two-plus-one in between: an orphaned third card reads as a
+   lesser option. Media queries cannot read custom properties, so the
+   breakpoint is 3 x --layout-card-min plus gaps, written out in rem. */
+.pricing-control__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-xl);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 52rem) {
+  .pricing-control__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
